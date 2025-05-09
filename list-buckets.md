@@ -1,3 +1,4 @@
+```mermaid  
 sequenceDiagram
     participant Client
     participant RGWListBuckets
@@ -22,3 +23,4 @@ sequenceDiagram
         
         RGWListBuckets-->>Client: Return Bucket List
     end
+```
