@@ -42,13 +42,13 @@ classDiagram
         +pause() void
         +unpause() void
         -accept(Listener&, yield_context) void
-        -on_accept(Listener&, tcp::socket) void
+        -on_accept(Listener&, tcp_socket) void
     }
 
     class Listener {
-        +tcp::endpoint endpoint
-        +tcp::acceptor acceptor
-        +tcp::socket socket
+        +tcp_endpoint endpoint
+        +tcp_acceptor acceptor
+        +tcp_socket socket
         +boost::asio::cancellation_signal signal
         +bool use_ssl
         +bool use_nodelay
@@ -56,11 +56,11 @@ classDiagram
     }
 
     class Connection {
-        +tcp::socket socket
+        +tcp_socket socket
         +parse_buffer buffer
-        +Connection(tcp::socket&&)
+        +Connection(tcp_socket&&)
         +close(ec) void
-        +get_socket() tcp::socket&
+        +get_socket() tcp_socket&
     }
 
     class StreamIO {
@@ -91,9 +91,9 @@ classDiagram
     AsioFrontend o-- Connection : manages
     AsioFrontend --> RGWProcessEnv : uses
     AsioFrontend --> StreamIO : creates
-    Listener --> tcp::socket : contains
-    Listener --> tcp::acceptor : contains
-    Connection --> tcp::socket : contains
+    Listener --> tcp_socket : contains
+    Listener --> tcp_acceptor : contains
+    Connection --> tcp_socket : contains
     StreamIO --> timeout_timer : uses
 ```
 
